@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORD SURGEON: Cure 8 patients with Scalpel, Transplant and Stitch before the monitor flatlines</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <span class="cross" aria-hidden="true">+</span>
+      <div>
+        <h1>WORD SURGEON</h1>
+        <p class="tagline">Cure 8 patients with Scalpel, Transplant and Stitch before the monitor flatlines</p>
+      </div>
+    </div>
+    <div class="hud">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">PATIENTS CURED</span><span id="cured" class="hud-value">0 / 8</span></div>
+      <div class="hud-box"><span class="hud-label">STREAK</span><span id="streak" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">STRIKES</span><span id="strikes" class="hud-value">0 / 3</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="monitor" aria-label="Heart monitor">
+      <div class="monitor-top">
+        <span class="monitor-label">HEART MONITOR</span>
+        <span id="timer" class="timer">75s</span>
+      </div>
+      <canvas id="ecg" width="880" height="64" aria-hidden="true"></canvas>
+      <div id="timerbar"><div id="timerfill"></div></div>
+    </section>
+
+    <section id="patient-card" aria-label="Current patient">
+      <div class="patient-head">
+        <span id="patient-no">PATIENT 1 OF 8</span>
+        <span id="ailment">Ailment: Leaf-itis</span>
+      </div>
+      <p class="patient-intro">Patient word <strong id="patient-word">PLANT</strong> must become cure word <strong id="cure-word">PAT</strong>. Operate one letter at a time. Every operation must leave a real English word.</p>
+      <div id="tiles" role="group" aria-label="Current word letters"></div>
+      <p id="tool-hint" class="tool-hint">Pick a tool, then click a letter (or a gap between letters).</p>
+      <div id="message" role="status" aria-live="polite"></div>
+      <div id="ops-line">Operations: <span id="ops">0</span> &nbsp;|&nbsp; Par: <span id="par">?</span> ops &nbsp;|&nbsp; Cure in par or fewer for a +50 bonus</div>
+    </section>
+
+    <section id="tools" aria-label="Surgical tools">
+      <button class="tool" id="tool-scalpel" data-tool="scalpel" type="button">
+        <span class="tool-icon" aria-hidden="true">&#9996;</span>
+        <span class="tool-name">1 &middot; SCALPEL</span>
+        <span class="tool-desc">Remove one letter</span>
+      </button>
+      <button class="tool" id="tool-transplant" data-tool="transplant" type="button">
+        <span class="tool-icon" aria-hidden="true">&#8646;</span>
+        <span class="tool-name">2 &middot; TRANSPLANT</span>
+        <span class="tool-desc">Swap one letter for another</span>
+      </button>
+      <button class="tool" id="tool-stitch" data-tool="stitch" type="button">
+        <span class="tool-icon" aria-hidden="true">&#10010;</span>
+        <span class="tool-name">3 &middot; STITCH</span>
+        <span class="tool-desc">Add one letter</span>
+      </button>
+      <div class="tool-side">
+        <button id="undo" type="button">Undo (U)</button>
+        <button id="hint" type="button">Hint &minus;15 (H)</button>
+        <button id="discharge" type="button">Discharge patient (D)</button>
+      </div>
+    </section>
+
+    <section id="alphabet" aria-label="Letter picker"></section>
+
+    <section id="log-wrap" aria-label="Operation log">
+      <h2>OPERATION LOG</h2>
+      <ol id="log"></ol>
+    </section>
+
+    <aside id="howto" aria-label="How to play">
+      <h2>HOW TO PLAY</h2>
+      <p>You are the surgeon on duty in a word hospital. Each patient arrives as a word that is sick: it must be operated into its <strong>cure word</strong> before the heart monitor flatlines.</p>
+      <ul>
+        <li><strong>SCALPEL (1):</strong> click a letter to cut it out. PLANT &rarr; PLAT.</li>
+        <li><strong>TRANSPLANT (2):</strong> click a letter, then pick a new letter. CAR &rarr; CAT.</li>
+        <li><strong>STITCH (3):</strong> click a gap between letters, then pick a letter. SIN &rarr; SING.</li>
+        <li>Every operation must leave a <strong>real English word</strong>. A fake word costs 3 seconds and the patient winces.</li>
+        <li><strong>Keyboard:</strong> 1 / 2 / 3 pick a tool, letters type, U undo, H hint, D discharge.</li>
+        <li><strong>Mouse:</strong> click tools, letters, gaps and the alphabet strip.</li>
+        <li>Cure <strong>8 patients</strong> to finish the shift. 3 flatlines end it. Curing in par or fewer operations earns <strong>+50</strong>. Time left and streaks add points.</li>
+      </ul>
+      <p class="twist"><strong>What makes it unusual:</strong> the words are the patients. You do not guess a hidden word, you operate on the word you can see, and every cut, swap and stitch must keep it alive as a real word.</p>
+    </aside>
+  </main>
+
+  <div id="overlay" class="overlay">
+    <div id="overlay-card" class="overlay-card"></div>
+  </div>
+  <p id="selftest" hidden></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
